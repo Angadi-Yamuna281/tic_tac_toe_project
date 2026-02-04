@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="a0509_with_robotiq">
+
+  <!-- ================== Include base A0509 robot ================== -->
+  <xacro:include filename="$(find dsr_description2)/xacro/a0509.urdf.xacro"/>
+
+  <!-- Instantiate A0509 -->
+  <xacro:a0509
+    name="${name}"
+    host="${host}"
+    port="${port}"
+    mode="${mode}"
+    model="a0509"/>
+
+  <!-- ================== Include Robotiq 2F-85 Gripper ================== -->
+  <xacro:include filename="$(find doosan_robotiq_description)/xacro/robotiq_2f_85.urdf.xacro"/>
+
+  <!-- Attach gripper to tool0 -->
+  <xacro:robotiq_2f_85 parent="tool0" prefix="robotiq_"/>
+
+</robot>
